@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Family Expenses</title>
+<meta name="theme-color" content="#1E3A8A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Family Expenses">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html,body{margin:0;height:100%;background:#F3F5F9;overflow:hidden}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#F3F5F9}
+  #splash{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+    background:linear-gradient(160deg,#1E3A8A 0%,#3B5BDB 65%,#7C5CFA 100%);color:#fff;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;transition:opacity .35s ease}
+  #splash.hide{opacity:0;pointer-events:none}
+  #splash img{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  #splash h1{margin:0;font-size:22px;font-weight:800;letter-spacing:.2px}
+  #splash p{margin:-10px 0 0;font-size:13px;opacity:.8}
+  .dots{display:flex;gap:7px;margin-top:6px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.35;animation:b 1s infinite}
+  .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+  @keyframes b{50%{opacity:1;transform:translateY(-4px)}}
+  #slow{display:none;font-size:12px;opacity:.85;text-align:center;padding:0 30px}
+  #slow button{margin-top:10px;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;font-size:13px}
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="icon-192.png" alt="">
+  <h1>Family Expenses</h1>
+  <p>Track every rupee, together</p>
+  <div class="dots"><i></i><i></i><i></i></div>
+  <div id="slow">Slow internet — still loading…<br><button onclick="location.reload()">Retry</button></div>
+</div>
+<iframe id="app" title="Family Expenses" allow="clipboard-write"></iframe>
+<script>
+  // ▼▼ Paste your Apps Script Web App URL here (the one ending in /exec) ▼▼
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbw43qkx8Wl6ioWm4N_4RB_a68ReR-xaJVChFx4uq6zcRtPNqo-2ok6ZS4JKBD2h5Nej/exec';
+
+  var f = document.getElementById('app'), s = document.getElementById('splash');
+  f.onload = function(){ setTimeout(function(){ s.classList.add('hide'); }, 250); };
+  f.src = APP_URL;
+  setTimeout(function(){ if (!s.classList.contains('hide')) document.getElementById('slow').style.display = 'block'; }, 15000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
